@@ -4,25 +4,25 @@ using TaskTreckerRestApi;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Добавляем сервисы
+// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅ
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-// Добавляем DbContext
+// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ DbContext
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 var app = builder.Build();
 
-// После var app = builder.Build();
+// пїЅпїЅпїЅпїЅпїЅ var app = builder.Build();
 app.UseCors(builder => builder
     .AllowAnyOrigin()
     .AllowAnyMethod()
     .AllowAnyHeader()
 );
 
-// Настройка HTTP pipeline
+// пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ HTTP pipeline
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
@@ -32,7 +32,14 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseAuthorization();
 
-// Важно: эта строка должна быть перед app.Run()
+// пїЅпїЅпїЅпїЅпїЅ: пїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ app.Run()
 app.MapControllers();
+
+// РђРІС‚РѕРјР°С‚РёС‡РµСЃРєРѕРµ СЃРѕР·РґР°РЅРёРµ Рё РїСЂРёРјРµРЅРµРЅРёРµ РјРёРіСЂР°С†РёР№
+using (var scope = app.Services.CreateScope())
+{
+    var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    context.Database.Migrate();
+}
 
 app.Run();

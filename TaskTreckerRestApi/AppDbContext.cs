@@ -13,20 +13,9 @@ namespace TaskTreckerRestApi
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            // Явно указываем имена таблиц в нижнем регистре
-            modelBuilder.Entity<Status>().ToTable("status");
-            modelBuilder.Entity<Project>().ToTable("project");
-            modelBuilder.Entity<Task>().ToTable("task");
-            modelBuilder.Entity<User>().ToTable("users");
-
-            // Для столбца с опечаткой
-            modelBuilder.Entity<Status>()
-                .Property(s => s.NameStatus)
-                .HasColumnName("namestatuc");
+            // Настройка столбцов для Status (остальные настройки уже в атрибутах)
             modelBuilder.Entity<Status>(entity =>
             {
-                entity.ToTable("Status"); // Точное имя таблицы
-                entity.Property(e => e.NameStatus).HasColumnName("namestatuc");
                 entity.Property(e => e.IDstatus).HasColumnName("IDstatus");
                 entity.Property(e => e.ColorCode).HasColumnName("colorCode");
                 entity.Property(e => e.IsSystem).HasColumnName("isSystem");
